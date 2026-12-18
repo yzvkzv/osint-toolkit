@@ -9,7 +9,7 @@ $appName = htmlspecialchars($config['app_name'] ?? 'OSINT Toolkit', ENT_QUOTES, 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= $appName ?> — Free Edition</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="assets/app.css" rel="stylesheet">
+<link href="/public/assets/app.css" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar navbar-dark border-bottom border-secondary-subtle"><div class="container"><a class="navbar-brand fw-bold" href="#">◈ OSINT <span class="text-info">TOOLKIT</span></a><span class="badge text-bg-success">FREE EDITION</span></div></nav>
@@ -37,5 +37,5 @@ foreach ($tools as [$id,$title,$desc]) {
 </section>
 <footer class="text-center text-secondary small py-4">OSINT Toolkit Free Edition · Gunakan secara legal dan bertanggung jawab.</footer>
 </main>
-<script src="assets/app.js"></script>
+<script src="/public/assets/app.js"></script>
 </body></html>
