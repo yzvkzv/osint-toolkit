@@ -18,6 +18,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Prepare private URLhaus configuration
+        env:
+          URLHAUS_AUTH_KEY: ${{ secrets.URLHAUS_AUTH_KEY }}
+        run: |
+          if [ -z "$URLHAUS_AUTH_KEY" ]; then
+            echo "::error::Missing URLHAUS_AUTH_KEY repository secret."
+            exit 1
+          fi
+          mkdir -p config
+          php -r '$key = getenv("URLHAUS_AUTH_KEY"); file_put_contents("config/urlhaus.php", "<?php\\nreturn [\\"urlhaus_auth_key\\" => " . var_export($key, true) . "];\\n");'
+
       - name: Deploy to InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -41,3 +52,4 @@ jobs:
             **/.gitignore
             **/database/**
             **/DO NOT UPLOAD*
+            config/config.php
