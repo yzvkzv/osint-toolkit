@@ -1,0 +1,5 @@
+# Keep application internals and configuration out of public access.
+RedirectMatch 403 ^/(config|includes|database|logs)(/|$)
+<FilesMatch "^\.(?!well-known)">
+    Require all denied
+</FilesMatch>
