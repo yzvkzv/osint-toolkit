@@ -45,9 +45,70 @@ try {
             break;
 
         case 'phone':
-            $clean = preg_replace('/[\s().-]+/', '', $query);
-            if (!preg_match('/^\+?[0-9]{7,15}$/', $clean)) throw new InvalidArgumentException('Nomor harus berisi 7–15 digit, boleh diawali +.');
-            $result = ['input' => $query, 'normalized' => str_starts_with($clean, '+') ? $clean : $clean, 'digits' => preg_replace('/\D/', '', $clean), 'note' => 'Normalisasi dasar saja. Tambahkan Google libphonenumber untuk validasi negara/operator yang lebih akurat.'];
+            // Indonesian local numbers (08...) are normalized to E.164 (+62...).
+            $phone = preg_replace('/[\\s().-]+/', '', $query);
+            if (!is_string($phone) || $phone === '' || !preg_match('/^\\+?[0-9]+$/', $phone)) {
+                throw new InvalidArgumentException('Masukkan nomor telepon berupa angka. Pemisah spasi, titik, kurung, dan tanda hubung boleh digunakan.');
+            }
+
+            $country = 'Tidak diketahui';
+            $countryCode = null;
+            $national = '';
+            $normalized = '';
+
+            if (str_starts_with($phone, '+')) {
+                $digits = substr($phone, 1);
+                if (strlen($digits) < 7 || strlen($digits) > 15) {
+                    throw new InvalidArgumentException('Nomor internasional harus berisi 7–15 digit setelah tanda +.');
+                }
+                if (str_starts_with($digits, '62')) {
+                    $country = 'Indonesia';
+                    $countryCode = '+62';
+                    $national = substr($digits, 2);
+                    $normalized = '+' . $digits;
+                } else {
+                    $normalized = '+' . $digits;
+                }
+            } elseif (str_starts_with($phone, '62')) {
+                if (strlen($phone) < 9 || strlen($phone) > 15) {
+                    throw new InvalidArgumentException('Panjang nomor dengan kode negara tidak valid.');
+                }
+                $country = 'Indonesia';
+                $countryCode = '+62';
+                $national = substr($phone, 2);
+                $normalized = '+' . $phone;
+            } else {
+                if (!str_starts_with($phone, '0')) {
+                    throw new InvalidArgumentException('Untuk nomor Indonesia, gunakan awalan 08 atau kode negara +62.');
+                }
+                if (strlen($phone) < 10 || strlen($phone) > 13 || !str_starts_with($phone, '08')) {
+                    throw new InvalidArgumentException('Format nomor seluler Indonesia tidak valid. Periksa kembali nomor yang dimasukkan.');
+                }
+                $country = 'Indonesia';
+                $countryCode = '+62';
+                $national = substr($phone, 1);
+                $normalized = '+62' . $national;
+            }
+
+            if ($countryCode === '+62') {
+                if (!preg_match('/^8[0-9]{8,11}$/', $national)) {
+                    throw new InvalidArgumentException('Panjang atau format nomor seluler Indonesia tidak sesuai.');
+                }
+                $valid = true;
+            } else {
+                $valid = strlen(substr($normalized, 1)) >= 7 && strlen(substr($normalized, 1)) <= 15;
+            }
+
+            $result = [
+                'input' => $query,
+                'normalized' => $normalized,
+                'country' => $country,
+                'country_code' => $countryCode,
+                'national_number' => $national !== '' ? '0' . $national : null,
+                'valid_format' => $valid,
+                'number_type' => $countryCode === '+62' ? 'Nomor seluler Indonesia (format)' : 'Nomor internasional (format umum)',
+                'note' => 'Validasi format saja. Operator aktif, pemilik nomor, dan status nomor tidak dapat dipastikan dari prefix atau format.',
+            ];
             break;
 
         case 'hash':
