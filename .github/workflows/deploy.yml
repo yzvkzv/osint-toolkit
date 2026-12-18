@@ -30,7 +30,12 @@ jobs:
           server-dir: ${{ secrets.FTP_TARGET_DIR }}
           local-dir: ./
           exclude: |
-            **/.git*
+            .git
+            .git/**
+            **/.git
+            **/.git/**
+            .github
+            .github/**
             **/.github/**
             **/README.md
             **/.gitignore
