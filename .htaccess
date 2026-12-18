@@ -1,5 +1,8 @@
 # Keep application internals and configuration out of public access.
-RedirectMatch 403 ^/(config|includes|database|logs)(/|$)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|includes|database|logs)(/|$) - [F,L,NC]
+</IfModule>
 
 # Prevent directory listings.
 Options -Indexes
