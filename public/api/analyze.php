@@ -120,15 +120,26 @@ try {
             if (!$parts || !in_array(strtolower($parts['scheme'] ?? ''), ['http','https'], true) || empty($parts['host']) || !filter_var($parts['host'], FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) {
                 throw new InvalidArgumentException('Masukkan URL HTTP/HTTPS yang valid.');
             }
+            $authKey = trim((string)($config['urlhaus_auth_key'] ?? ''));
+            if ($authKey === '') {
+                throw new RuntimeException('URL Check belum dikonfigurasi. Tambahkan URLhaus Auth-Key pada config/config.php di hosting.');
+            }
             $ch = curl_init('https://urlhaus-api.abuse.ch/v1/url/');
             curl_setopt_array($ch, [
                 CURLOPT_POST => true, CURLOPT_POSTFIELDS => http_build_query(['url' => $query]),
+                CURLOPT_HTTPHEADER => ['Auth-Key: ' . $authKey],
                 CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 12,
-                CURLOPT_FOLLOWLOCATION => false, CURLOPT_USERAGENT => 'OSINT-Toolkit-Free/1.0',
+                CURLOPT_FOLLOWLOCATION => false, CURLOPT_USERAGENT => 'Yusup-Industries-OSINT-Toolkit/1.1',
             ]);
             $body = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); $err = curl_error($ch); curl_close($ch);
-            if ($body === false || $code >= 400) throw new RuntimeException('URLhaus tidak dapat dihubungi: ' . $err);
-            $result = json_decode($body, true) ?: ['raw' => substr((string)$body, 0, 1000)];
+            if ($body === false) throw new RuntimeException('Koneksi ke URLhaus gagal: ' . $err);
+            $decoded = json_decode($body, true);
+            if (!is_array($decoded)) throw new RuntimeException('URLhaus mengirim respons yang tidak dapat dibaca.');
+            if ($code >= 400 || !in_array(($decoded['query_status'] ?? ''), ['ok', 'no_results'], true)) {
+                $apiError = (string)($decoded['query_status'] ?? ('HTTP ' . $code));
+                throw new RuntimeException('URLhaus menolak permintaan: ' . $apiError . '. Periksa Auth-Key pada config hosting.');
+            }
+            $result = $decoded;
             break;
 
         default:
