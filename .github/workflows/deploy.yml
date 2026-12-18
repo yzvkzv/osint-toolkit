@@ -27,7 +27,8 @@ jobs:
             exit 1
           fi
           mkdir -p config
-          php -r '$key = getenv("URLHAUS_AUTH_KEY"); file_put_contents("config/urlhaus.php", "<?php\\nreturn [\\"urlhaus_auth_key\\" => " . var_export($key, true) . "];\\n");'
+          php_value=$(php -r 'echo var_export(getenv("URLHAUS_AUTH_KEY"), true);')
+          printf '<?php\nreturn ["urlhaus_auth_key" => %s];\n' "$php_value" > config/urlhaus.php
 
       - name: Deploy to InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
