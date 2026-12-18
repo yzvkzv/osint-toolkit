@@ -13,7 +13,7 @@ document.getElementById('analyzeForm').addEventListener('submit',async e=>{
  const status=document.getElementById('status'), result=document.getElementById('result');
  status.textContent='Menghubungi sumber data...'; result.classList.add('d-none');
  try{
-  const response=await fetch('api/analyze.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({module:moduleInput.value,query:input.value.trim()})});
+  const response=await fetch('/public/api/analyze.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({module:moduleInput.value,query:input.value.trim()})});
   const data=await response.json(); if(!response.ok||!data.ok)throw new Error(data.error||'Pemeriksaan gagal.');
   status.textContent='Selesai · '+labels[data.module]; result.textContent=JSON.stringify(data.result,null,2); result.classList.remove('d-none');
  }catch(err){status.textContent='Gagal: '+err.message;}
