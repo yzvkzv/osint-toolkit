@@ -14,4 +14,6 @@ return [
         'charset' => 'utf8mb4',
     ],
     'history_enabled' => true,
+    // Get a free API key from https://auth.abuse.ch/ and keep it private.
+    'urlhaus_auth_key' => '',
 ];
