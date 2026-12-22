@@ -111,7 +111,12 @@ document.getElementById('analyzeForm').addEventListener('submit',async e=>{
   button.disabled=true;button.textContent='MENGIMPOR...';status.textContent='Memvalidasi file dan mengirim data ke Supabase...';
   try{
    const response=await fetch('/public/api/import-penduduk.php',{method:'POST',body:new FormData(form)});
-   const data=await response.json();
+   const raw=await response.text();
+   let data;
+   try{data=JSON.parse(raw);}catch(parseError){
+    const detail=raw.trim().replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').slice(0,240);
+    throw new Error('Server tidak mengirim JSON (HTTP '+response.status+'). '+(detail||'Periksa error PHP/hosting.'));
+   }
    if(!response.ok||!data.ok)throw new Error(data.error||'Impor gagal.');
    status.textContent='Berhasil: '+data.inserted.toLocaleString('id-ID')+' baris masuk ke Supabase.';
    form.reset();
