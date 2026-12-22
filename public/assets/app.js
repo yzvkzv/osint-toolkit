@@ -114,7 +114,7 @@ document.getElementById('analyzeForm').addEventListener('submit',async e=>{
    const raw=await response.text();
    let data;
    try{data=JSON.parse(raw);}catch(parseError){
-    const detail=raw.trim().replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').slice(0,240);
+    const detail=raw.trim().replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,240);
     throw new Error('Server tidak mengirim JSON (HTTP '+response.status+'). '+(detail||'Periksa error PHP/hosting.'));
    }
    if(!response.ok||!data.ok)throw new Error(data.error||'Impor gagal.');
