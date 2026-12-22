@@ -1,6 +1,5 @@
 -- YUSUP INDUSTRIES / OSINT Toolkit
--- Initial private search-history table. Run in Supabase SQL Editor.
--- RLS is enabled and no public policies are created: access is denied by default.
+-- Private search history: each authenticated user can access only their own rows.
 
 create table if not exists public.osint_search_history (
     id bigint generated always as identity primary key,
@@ -16,5 +15,21 @@ create index if not exists osint_search_history_user_created_idx
 
 alter table public.osint_search_history enable row level security;
 
--- Policies intentionally omitted until Supabase Auth is configured.
--- Never add anon/public read or write policies for private search history.
+-- Idempotent policies: users can only select/insert/delete their own history.
+drop policy if exists "Users read own OSINT history" on public.osint_search_history;
+create policy "Users read own OSINT history"
+    on public.osint_search_history for select to authenticated
+    using (auth.uid() = user_id);
+
+drop policy if exists "Users insert own OSINT history" on public.osint_search_history;
+create policy "Users insert own OSINT history"
+    on public.osint_search_history for insert to authenticated
+    with check (auth.uid() = user_id);
+
+drop policy if exists "Users delete own OSINT history" on public.osint_search_history;
+create policy "Users delete own OSINT history"
+    on public.osint_search_history for delete to authenticated
+    using (auth.uid() = user_id);
+
+grant select, insert, delete on public.osint_search_history to authenticated;
+grant usage, select on sequence public.osint_search_history_id_seq to authenticated;
