@@ -54,7 +54,17 @@ foreach ($tools as [$id,$title,$desc]) {
  <form id="analyzeForm"><label class="form-label" for="query">INPUT DATA / TARGET</label><div class="input-group input-group-lg"><input class="form-control" id="query" placeholder="Pilih salah satu modul di atas..." required><button class="btn btn-info fw-semibold" id="submitBtn" disabled>EXECUTE <span>↗</span></button></div><input type="hidden" id="module" value=""><div class="form-text">Gunakan hanya data publik dan informasi yang memang berhak kamu akses.</div></form>
  <div id="status" class="console-message mt-3"></div><pre id="result" class="result-box mt-3 d-none"></pre>
 </section>
-\n<div class="system-footnote"><span>YUSUP INDUSTRIES // DIGITAL INTELLIGENCE</span><span>BUILT FOR RESPONSIBLE RESEARCH</span></div>
+<section class="panel command-panel mt-4 p-4 p-md-4" id="penduduk">
+ <div class="panel-heading"><div><span class="section-kicker">03 / PUBLIC DATABASE</span><h2 class="h5 mb-0">Penduduk Desa Konoha</h2></div><span class="console-status"><i></i> PUBLIC</span></div>
+ <form id="pendudukSearch" class="mb-3">
+  <label class="form-label" for="pendudukQuery">CARI NAMA / NIK / ALAMAT</label>
+  <div class="input-group"><input class="form-control" id="pendudukQuery" maxlength="120" placeholder="Ketik kata pencarian..."><button class="btn btn-info fw-semibold" type="submit">CARI</button></div>
+ </form>
+ <div id="pendudukInfo" class="console-message mb-2" aria-live="polite">Memuat database...</div>
+ <div class="table-responsive"><table class="table table-dark table-hover align-middle penduduk-table mb-0"><thead><tr><th>Nama</th><th>NIK</th><th>Alamat</th></tr></thead><tbody id="pendudukRows"><tr><td colspan="3">Memuat data...</td></tr></tbody></table></div>
+ <div class="d-flex justify-content-between align-items-center gap-2 mt-3"><button class="btn btn-outline-info btn-sm" id="pendudukPrev" type="button" disabled>← Sebelumnya</button><small id="pendudukPage" class="text-secondary">Halaman 1</small><button class="btn btn-outline-info btn-sm" id="pendudukNext" type="button" disabled>Berikutnya →</button></div>
+</section>
+<div class="system-footnote"><span>YUSUP INDUSTRIES // DIGITAL INTELLIGENCE</span><span>BUILT FOR RESPONSIBLE RESEARCH</span></div>
 <footer class="text-center small py-4"><strong>YUSUP INDUSTRIES</strong> <span>· OSINT TOOLKIT FREE EDITION</span><br><small>Gunakan secara legal dan bertanggung jawab.</small></footer>
 </main>
 <script src="/public/assets/app.js?v=public-db-reset-20261222-1"></script>
