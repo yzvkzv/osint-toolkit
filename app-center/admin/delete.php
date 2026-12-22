@@ -1,1 +1,0 @@
-<?php require dirname(__DIR__).'/db.php';admin_only();if($_SERVER['REQUEST_METHOD']!=='POST')exit;csrf_check();$s=$pdo->prepare('DELETE FROM appcenter_apps WHERE id=?');$s->execute([(int)($_POST['id']??0)]);header('Location:index.php');
