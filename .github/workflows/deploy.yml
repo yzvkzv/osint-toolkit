@@ -2,8 +2,7 @@ name: Deploy OSINT Toolkit to InfinityFree
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -30,39 +29,6 @@ jobs:
           php_value=$(php -r 'echo var_export(getenv("URLHAUS_AUTH_KEY"), true);')
           printf '<?php\nreturn ["urlhaus_auth_key" => %s];\n' "$php_value" > config/urlhaus.php
 
-      - name: Prepare private database bridge configuration
-        env:
-          DB_HOST: ${{ secrets.DB_HOST }}
-          DB_NAME: ${{ secrets.DB_NAME }}
-          DB_USER: ${{ secrets.DB_USER }}
-          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-          DB_API_TOKEN: ${{ secrets.DB_API_TOKEN }}
-        run: |
-          php -r '
-          $keys = ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD", "DB_API_TOKEN"];
-          $values = [];
-          foreach ($keys as $key) {
-              $value = getenv($key);
-              if ($value === false || $value === "") {
-                  fwrite(STDERR, "::error::Missing repository secret: {$key}\\n");
-                  exit(1);
-              }
-              $values[$key] = $value;
-          }
-          $config = [
-              "token" => $values["DB_API_TOKEN"],
-              "database" => [
-                  "host" => $values["DB_HOST"],
-                  "name" => $values["DB_NAME"],
-                  "username" => $values["DB_USER"],
-                  "password" => $values["DB_PASSWORD"],
-              ],
-          ];
-          if (!is_dir("config")) mkdir("config", 0700, true);
-          file_put_contents("config/db_bridge.php", "<?php\\ndeclare(strict_types=1);\\nreturn " . var_export($config, true) . ";\\n", LOCK_EX);
-          chmod("config/db_bridge.php", 0600);
-          '
-
       - name: Deploy to InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -87,24 +53,3 @@ jobs:
             **/database/**
             **/DO NOT UPLOAD*
             config/config.php
-
-      - name: Verify hosted database bridge
-        env:
-          DB_API_TOKEN: ${{ secrets.DB_API_TOKEN }}
-        run: |
-          response=$(curl --silent --show-error --max-time 20 \
-            --request POST \
-            --header "Authorization: Bearer ${DB_API_TOKEN}" \
-            --header "Content-Type: application/json" \
-            --data '{"operation":"health"}' \
-            https://yusupindustries.page.gd/api/db-bridge.php)
-          echo "$response" | php -r '
-          $data = json_decode(stream_get_contents(STDIN), true);
-          if (!is_array($data) || empty($data["ok"])) {
-              fwrite(STDERR, "::error::Hosted database bridge health check failed. Response details withheld.\\n");
-              exit(1);
-          }
-          echo "Hosted PHP-to-MySQL bridge: SUCCESS\\n";
-          echo "Database connected: " . ($data["database_connected"] ? "yes" : "no") . "\\n";
-          echo "Database name: " . $data["database_name"] . "\\n";
-          '
