@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-$founderPhoto = '/public/assets/founder-yusup.jpg';
+$founderPhoto = '/public/assets/founder-yusup.jpg?v=20261222-3';
 ?>
 <!doctype html>
 <html lang="id">
