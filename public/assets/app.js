@@ -57,3 +57,56 @@ document.getElementById('analyzeForm').addEventListener('submit',async e=>{
  }catch(err){status.textContent='Gagal: '+err.message;}
  finally{submit.disabled=false;submit.textContent='ANALISIS';}
 });
+
+
+// Supabase Auth + per-user OSINT search history.
+(async function initSupabaseHistory(){
+ const statusEl=document.getElementById('authStatus');
+ const loginBtn=document.getElementById('loginBtn');
+ const logoutBtn=document.getElementById('logoutBtn');
+ const historyPanel=document.getElementById('historyPanel');
+ if(!statusEl||!loginBtn||!window.supabase?.createClient)return;
+ try{
+  const cfg=await fetch('/api/supabase-health.php',{headers:{Accept:'application/json'}});
+  const publicConfig=await cfg.json();
+  if(!publicConfig.url||!publicConfig.publishable_key)throw new Error('Konfigurasi Supabase tidak tersedia.');
+  const client=window.supabase.createClient(publicConfig.url,publicConfig.publishable_key);
+  window.osintSupabase=client;
+
+  async function refreshHistory(user){
+   if(!user){historyPanel.textContent='Riwayat pribadi akan muncul setelah login.';return;}
+   const {data,error}=await client.from('osint_search_history').select('id,tool_name,query_label,created_at').order('created_at',{ascending:false}).limit(10);
+   if(error){historyPanel.textContent='Riwayat belum tersedia: '+error.message;return;}
+   if(!data?.length){historyPanel.textContent='Belum ada riwayat pencarian tersimpan.';return;}
+   historyPanel.innerHTML='<strong>10 aktivitas terakhir</strong><div class="mt-2">'+data.map(x=>'<div class="d-flex flex-wrap justify-content-between gap-2 border-top py-2"><span>'+esc(labels[x.tool_name]||x.tool_name)+' · '+esc(x.query_label)+'</span><time>'+esc(new Date(x.created_at).toLocaleString('id-ID'))+'</time></div>').join('')+'</div>';
+  }
+  async function updateSession(session){
+   const user=session?.user;
+   statusEl.textContent=user?'Login sebagai '+(user.email||user.user_metadata?.user_name||'pengguna Supabase'):'Belum login. Hasil analisis tetap bisa digunakan, tetapi riwayat cloud tidak disimpan.';
+   loginBtn.classList.toggle('d-none',!!user);logoutBtn.classList.toggle('d-none',!user);
+   await refreshHistory(user);
+  }
+  const {data:{session}}=await client.auth.getSession();
+  await updateSession(session);
+  client.auth.onAuthStateChange((_event,nextSession)=>{updateSession(nextSession);});
+  loginBtn.addEventListener('click',async()=>{
+   loginBtn.disabled=true;statusEl.textContent='Mengalihkan ke GitHub…';
+   const {error}=await client.auth.signInWithOAuth({provider:'github',options:{redirectTo:window.location.origin+'/public/'}});
+   if(error){statusEl.textContent='Login gagal: '+error.message;loginBtn.disabled=false;}
+  });
+  logoutBtn.addEventListener('click',async()=>{
+   const {error}=await client.auth.signOut();
+   if(error)statusEl.textContent='Gagal keluar: '+error.message;
+  });
+  window.saveOsintHistory=async(module,query,result)=>{
+   const {data:{user}}=await client.auth.getUser();
+   if(!user)return;
+   const summary=JSON.stringify(result).slice(0,4000);
+   const {error}=await client.from('osint_search_history').insert({user_id:user.id,tool_name:module,query_label:query.slice(0,500),result_summary:summary});
+   if(error){console.warn('Supabase history insert failed:',error.message);return;}
+   await refreshHistory(user);
+  };
+ }catch(error){
+  statusEl.textContent='Supabase belum siap: '+error.message;
+ }
+})();
