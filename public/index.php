@@ -2,6 +2,9 @@
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/includes/bootstrap.php';
 $appName = htmlspecialchars($config['app_name'] ?? 'OSINT Toolkit', ENT_QUOTES, 'UTF-8');
+$supabase = require dirname(__DIR__) . '/config/supabase.php';
+$supabaseUrl = json_encode($supabase['url'] ?? '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+$supabaseKey = json_encode($supabase['publishable_key'] ?? '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 ?>
 <!doctype html>
 <html lang="id">
@@ -67,5 +70,6 @@ foreach ($tools as [$id,$title,$desc]) {
 <div class="system-footnote"><span>YUSUP INDUSTRIES // DIGITAL INTELLIGENCE</span><span>BUILT FOR RESPONSIBLE RESEARCH</span></div>
 <footer class="text-center small py-4"><strong>YUSUP INDUSTRIES</strong> <span>· OSINT TOOLKIT FREE EDITION</span><br><small>Gunakan secara legal dan bertanggung jawab.</small></footer>
 </main>
-<script src="/public/assets/app.js?v=penduduk-konoha-20261222-1"></script>
+<script>window.PENDUDUK_SUPABASE={url:<?= $supabaseUrl ?>,key:<?= $supabaseKey ?>};</script>
+<script src="/public/assets/app.js?v=supabase-public-20261222-1"></script>
 </body></html>
