@@ -58,3 +58,30 @@ document.getElementById('analyzeForm').addEventListener('submit',async e=>{
  }catch(err){status.textContent='Gagal: '+err.message;}
  finally{submit.disabled=false;submit.textContent='ANALISIS';}
 });
+
+/* Public database: Penduduk Desa Konoha */
+(()=>{
+ const form=document.getElementById('pendudukSearch'); if(!form)return;
+ const query=document.getElementById('pendudukQuery'), body=document.getElementById('pendudukRows');
+ const info=document.getElementById('pendudukInfo'), pageLabel=document.getElementById('pendudukPage');
+ const prev=document.getElementById('pendudukPrev'), next=document.getElementById('pendudukNext');
+ let page=1,pages=1,term='';
+ const safe=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function load(){
+  info.textContent='Mengambil data...'; body.innerHTML='<tr><td colspan="3">Memuat...</td></tr>';
+  try{
+   const url='/public/api/penduduk.php?q='+encodeURIComponent(term)+'&page='+page;
+   const res=await fetch(url,{headers:{Accept:'application/json'}}), data=await res.json();
+   if(!res.ok||!data.ok)throw new Error(data.error||'Database tidak dapat dibuka.');
+   pages=Math.max(1,data.pages||1);
+   info.textContent=Number(data.total).toLocaleString('id-ID')+' data ditemukan';
+   body.innerHTML=data.data.length?data.data.map(r=>'<tr><td>'+safe(r.nama)+'</td><td><code>'+safe(r.nik)+'</code></td><td>'+safe(r.alamat)+'</td></tr>').join(''):'<tr><td colspan="3">Tidak ada data yang cocok.</td></tr>';
+   pageLabel.textContent='Halaman '+page+' / '+pages;
+   prev.disabled=page<=1; next.disabled=page>=pages;
+  }catch(e){info.textContent=e.message;body.innerHTML='<tr><td colspan="3">Database belum siap. Pastikan tabel sudah dibuat dan CSV sudah diimpor.</td></tr>';prev.disabled=true;next.disabled=true;}
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();term=query.value.trim();page=1;load();});
+ prev.addEventListener('click',()=>{if(page>1){page--;load();}});
+ next.addEventListener('click',()=>{if(page<pages){page++;load();}});
+ load();
+})();
