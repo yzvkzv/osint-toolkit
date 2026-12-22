@@ -30,6 +30,34 @@ jobs:
           php_value=$(php -r 'echo var_export(getenv("URLHAUS_AUTH_KEY"), true);')
           printf '<?php\nreturn ["urlhaus_auth_key" => %s];\n' "$php_value" > config/urlhaus.php
 
+      - name: Test MySQL connection
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          php -r '
+          $required = ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD"];
+          foreach ($required as $key) {
+              if (getenv($key) === false || getenv($key) === "") {
+                  fwrite(STDERR, "::error::Missing repository secret: {$key}\n");
+                  exit(1);
+              }
+          }
+          try {
+              $dsn = "mysql:host=" . getenv("DB_HOST") . ";port=3306;dbname=" . getenv("DB_NAME") . ";charset=utf8mb4";
+              $pdo = new PDO($dsn, getenv("DB_USER"), getenv("DB_PASSWORD"), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 10]);
+              $row = $pdo->query("SELECT DATABASE() AS db_name, VERSION() AS db_version")->fetch(PDO::FETCH_ASSOC);
+              echo "MySQL connection: SUCCESS\\n";
+              echo "Database selected: " . $row["db_name"] . "\\n";
+              echo "Server version: " . $row["db_version"] . "\\n";
+          } catch (Throwable $e) {
+              fwrite(STDERR, "::error::MySQL connection failed: " . get_class($e) . " (details withheld)\\n");
+              exit(1);
+          }
+          '
+
       - name: Deploy to InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
