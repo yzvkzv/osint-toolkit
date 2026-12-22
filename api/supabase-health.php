@@ -52,5 +52,7 @@ echo json_encode([
     'service' => 'supabase',
     'reachable' => true,
     'project_url' => $url,
+    'url' => $url,
+    'publishable_key' => $key,
     'note' => 'Supabase REST API is reachable. This check does not verify table permissions or user authentication.',
 ]);
