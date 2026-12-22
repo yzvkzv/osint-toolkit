@@ -67,5 +67,5 @@ foreach ($tools as [$id,$title,$desc]) {
 <div class="system-footnote"><span>YUSUP INDUSTRIES // DIGITAL INTELLIGENCE</span><span>BUILT FOR RESPONSIBLE RESEARCH</span></div>
 <footer class="text-center small py-4"><strong>YUSUP INDUSTRIES</strong> <span>· OSINT TOOLKIT FREE EDITION</span><br><small>Gunakan secara legal dan bertanggung jawab.</small></footer>
 </main>
-<script src="/public/assets/app.js?v=public-db-reset-20261222-1"></script>
+<script src="/public/assets/app.js?v=penduduk-konoha-20261222-1"></script>
 </body></html>
