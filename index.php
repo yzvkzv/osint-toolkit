@@ -1,5 +1,4 @@
 <?php
 declare(strict_types=1);
-
-// Entry point for InfinityFree: keep the application source organized in /public.
-require __DIR__ . '/public/index.php';
+// Main YUSUP INDUSTRIES portal. The OSINT Toolkit remains available at /public/.
+require __DIR__ . '/portal.php';
