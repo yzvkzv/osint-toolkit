@@ -40,7 +40,32 @@ try {
         $stmt->bindValue(2, $offset, PDO::PARAM_INT);
         $stmt->execute();
     }
-    json_response(['ok' => true, 'title' => 'Penduduk Desa Konoha', 'total' => $total, 'page' => $page, 'per_page' => $limit, 'pages' => (int)ceil($total / $limit), 'data' => $stmt->fetchAll()]);
+
+    // Public directory: never return complete identity numbers or precise addresses.
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $publicRows = array_map(static function (array $row): array {
+        $digits = preg_replace('/\\D+/', '', (string)($row['nik'] ?? ''));
+        $maskedNik = $digits !== ''
+            ? str_repeat('*', max(0, strlen($digits) - 4)) . substr($digits, -4)
+            : 'Tidak tersedia';
+
+        return [
+            'nama' => (string)($row['nama'] ?? ''),
+            'nik' => $maskedNik,
+            'alamat' => 'Disamarkan untuk privasi',
+        ];
+    }, $rows);
+
+    json_response([
+        'ok' => true,
+        'title' => 'Penduduk Desa Konoha',
+        'total' => $total,
+        'page' => $page,
+        'per_page' => $limit,
+        'pages' => (int)ceil($total / $limit),
+        'data' => $publicRows,
+        'privacy' => 'NIK ditampilkan tersamarkan dan alamat rinci tidak dipublikasikan.',
+    ]);
 } catch (Throwable $e) {
     json_response(['ok' => false, 'error' => 'Tabel Penduduk Desa Konoha belum tersedia atau database bermasalah. Import SQL dan CSV terlebih dahulu.'], 503);
 }
