@@ -1,6 +1,9 @@
 # Keep application internals and configuration out of public access.
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Force all visitors to use the hosting provider's automatic HTTPS certificate.
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
     RewriteRule ^(config|includes|database|logs)(/|$) - [F,L,NC]
 </IfModule>
 
