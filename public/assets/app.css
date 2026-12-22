@@ -64,3 +64,12 @@ body.jarvis-ui>.topbar,body.jarvis-ui main{position:relative;z-index:1}
 .jarvis-ui footer{border-top:1px solid #17374a;color:#8ba9b9;margin-top:24px!important}.jarvis-ui footer strong{color:#75dff0;letter-spacing:.13em}.jarvis-ui footer span,.jarvis-ui footer small{color:#64889b}.jarvis-ui .result-card,.jarvis-ui .result-item,.jarvis-ui .result-raw{border-radius:4px}.jarvis-ui .result-lead{border-radius:4px;box-shadow:inset 3px 0 #4ce4ff}.jarvis-ui .result-icon{border-radius:3px}
 @media(max-width:575px){.brand-lockup strong{font-size:.75rem}.brand-symbol{width:34px;height:34px}.topbar-right{gap:7px}.system-live{font-size:.52rem}.edition-tag{font-size:.52rem;padding:6px}.jarvis-hero{min-height:360px;padding-bottom:24px!important}.hero-topline{font-size:.49rem}.hero-content{padding-top:30px}.hud-orb{width:120px;height:120px;right:-17px;top:auto;bottom:22px;transform:none;opacity:.4}.orb-core{width:48px;height:48px;font-size:1rem}.orb-core span{margin:23px 0 0 25px}.hero-stats{gap:14px}.hero-stats strong{font-size:.58rem}.section-heading h2{font-size:1.15rem}.module-count{font-size:.5rem}.system-footnote{font-size:.48rem}.tool-card{min-height:165px;padding:16px}}
 @media(prefers-reduced-motion:reduce){.ring-one,.ring-two,.ring-three{animation:none}.tool-card{transition:none}}
+
+/* Penduduk Desa Konoha public directory */
+.penduduk-table{--bs-table-bg:transparent;--bs-table-color:#dff8ff;--bs-table-hover-bg:#102b3b;--bs-table-hover-color:#fff;border-color:#1b465a;font-size:.86rem}
+.penduduk-table thead th{color:#69dff2;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;border-bottom-color:#28617a;white-space:nowrap}
+.penduduk-table td{border-color:#18394b;vertical-align:top;min-width:110px}
+.penduduk-table td:last-child{min-width:190px;white-space:normal}
+.penduduk-table code{color:#a5eaff;overflow-wrap:anywhere}
+#pendudukPrev,#pendudukNext{border-color:#28617a;color:#80eaff}
+#pendudukPrev:disabled,#pendudukNext:disabled{opacity:.35}
