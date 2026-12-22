@@ -1,89 +1,127 @@
-# YUSUP INDUSTRIES — OSINT Toolkit
+<div align="center">
 
-A lightweight, web-based OSINT utility dashboard built for responsible digital research. The project is designed to run on PHP hosting without Node.js and includes a public-facing YUSUP INDUSTRIES portal.
+# ⚡ YUSUP INDUSTRIES
+### OSINT TOOLKIT
 
-**Live website:** https://yusupindustries.page.gd/
+**A practical workspace for responsible digital reconnaissance.**
 
-## Features
+<p>
+  <a href="https://yusupindustries.page.gd/"><strong>🌐 Open Live Platform</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/yzvkzv/osint-toolkit"><strong>💻 Source Code</strong></a>
+</p>
 
-### OSINT Toolkit
-- IP address information lookup (approximate geolocation only)
-- DNS record lookup
-- Domain registration data via RDAP
-- Email syntax, domain, and MX checks
-- Basic phone-number normalization
-- SHA-256 hashing
-- URL reputation lookup via URLhaus
-- Local search history
-- Responsive interface for desktop and mobile
+![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=222)
+![Supabase](https://img.shields.io/badge/Database-Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Hosting](https://img.shields.io/badge/Hosting-InfinityFree-246BCE?style=for-the-badge)
 
-### Resident database module
-- Search and display resident records from Supabase
-- CSV import endpoint for authorized administrators
-- Batch insertion and import error diagnostics
-- Database table: `public.penduduk_desa_konoha`
+</div>
 
-## Technology
+---
 
-- PHP 8+
-- HTML, CSS, Bootstrap 5, and vanilla JavaScript
-- Supabase (PostgreSQL and REST API)
-- Apache-compatible hosting
-- GitHub Actions for FTP deployment to InfinityFree
+## 🛰️ Overview
 
-No Node.js build step is required.
+**OSINT Toolkit** is a lightweight, browser-based collection of utilities for public-information research, supported by a PHP backend and a Supabase-powered data module.
 
-## Project structure
+Built to run on conventional PHP hosting — **no Node.js build process required**.
+
+> Explore. Verify. Research responsibly.
+
+## ✨ What's inside
+
+| Module | Capabilities |
+|---|---|
+| 🌐 **IP Intelligence** | IP information and approximate geolocation |
+| 🔎 **Domain & DNS** | DNS records and domain registration data (RDAP) |
+| ✉️ **Email Checks** | Syntax, domain and MX-record checks |
+| 📱 **Phone Utility** | Basic phone-number normalization |
+| 🔐 **Hash Utility** | SHA-256 hashing |
+| 🛡️ **URL Reputation** | URLhaus reputation lookup |
+| 🕘 **Search History** | Local search history |
+| 🗂️ **Resident Database** | Search resident records and authorized CSV import via Supabase |
+
+## 🧰 Technology
+
+- **Backend:** PHP 8+
+- **Frontend:** HTML5, CSS3, Bootstrap 5, Vanilla JavaScript
+- **Database:** Supabase / PostgreSQL
+- **Web server:** Apache-compatible hosting
+- **Deployment:** GitHub Actions → FTP → InfinityFree
+
+## 🗺️ Repository map
 
 ```text
-.
-├── .github/workflows/       # Automated deployment workflows
-├── api/                     # Server-side API endpoints
-├── assets/                  # Portal styles and static assets
-├── config/                  # Configuration examples
-├── database/                # SQL schema and migrations
-├── includes/                # Shared PHP functions
-├── public/                  # Public OSINT Toolkit web root
-│   ├── api/                 # Public API endpoints
-│   └── assets/              # Toolkit CSS, JS, and images
-├── portal.php               # YUSUP INDUSTRIES landing page
-└── index.php                # Main entry point
+osint-toolkit/
+├── .github/workflows/   # Automated deployment
+├── api/                 # Server-side endpoints
+├── assets/              # Portal assets
+├── config/              # Configuration examples
+├── database/            # SQL schema and migrations
+├── includes/            # Shared PHP components
+├── public/              # Public toolkit application
+│   ├── api/             # Toolkit API endpoints
+│   └── assets/          # CSS, JavaScript and images
+├── ecosystem.php        # Ecosystem page
+├── portal.php           # YUSUP INDUSTRIES portal
+├── index.php            # Main entry point
+└── README.md
 ```
 
-## Deployment
+## 🚀 Run & deploy
 
-The repository is configured to deploy to InfinityFree through GitHub Actions.
+1. Clone or download this repository.
+2. Configure the application and Supabase settings using the provided configuration examples.
+3. Set the required FTP deployment secrets in GitHub Actions.
+4. Push to `main` or run the deployment workflow manually.
+5. Confirm the workflow succeeds, then open the live platform.
 
-1. Configure the required repository secrets for the FTP deployment workflow.
-2. Push changes to the `main` branch or run the deployment workflow manually.
-3. Confirm the deployment workflow completes successfully.
-4. Open the website using HTTPS.
+**Live:** https://yusupindustries.page.gd/
 
-Do not commit hosting passwords, Supabase secret/service-role keys, or other private credentials to the repository.
+<sub>Never commit hosting passwords, Supabase service-role keys, or other private credentials.</sub>
 
-## Supabase setup
+## 🗃️ Resident database
 
-The resident database uses the Supabase project configured for this deployment. The table expected by the application is:
+The resident module uses the Supabase table:
 
 `public.penduduk_desa_konoha`
 
-Expected columns:
-- `id` — generated primary key
-- `nama` — resident name
-- `nik` — identity number
-- `alamat` — address
+| Column | Purpose |
+|---|---|
+| `id` | Generated primary key |
+| `nama` | Resident name |
+| `nik` | Identity number |
+| `alamat` | Address |
 
-The CSV importer expects a header containing `nama,nik,alamat`. It supports additional columns and imports records in batches. Keep the Supabase secret/service-role key private and use it only through the protected server-side import process.
+The CSV import process expects the headers `nama,nik,alamat` and supports batch insertion. Import access and resident records must remain restricted to authorized administrators.
 
-## Responsible use and privacy
+## 🔒 Responsible use
 
-Use OSINT tools only for lawful, authorized, and responsible research. IP geolocation is approximate and must not be treated as a precise address. Respect applicable privacy laws, service terms, and rate limits. Protect resident records and never expose private credentials in client-side code or public repositories.
+This toolkit is intended for lawful, authorized and responsible research. IP geolocation is approximate — it does **not** identify an exact street address. Respect privacy, applicable laws, third-party service terms and rate limits. Handle personal data and credentials securely.
 
-## Contributors
+## 🤝 People behind the project
 
-- **Yusup Supyana** — Project owner, creator, and product direction.
-- **ChatGPT (OpenAI)** — AI-assisted development, debugging, documentation, and implementation support.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>👨‍💻 Yusup Supyana</strong><br/>
+      Creator · Project Owner · Product Direction<br/>
+      <a href="https://yusupindustries.page.gd/">YUSUP INDUSTRIES</a> · <a href="https://github.com/yzvkzv">@yzvkzv</a>
+    </td>
+    <td align="center" width="50%">
+      <strong>🤖 ChatGPT (OpenAI)</strong><br/>
+      AI Collaborator<br/>
+      Development · Debugging · Documentation
+    </td>
+  </tr>
+</table>
 
-## License
+---
 
-MIT
+<div align="center">
+
+**Built with curiosity, persistence, and a little help from AI.** ❤️
+
+<sub>YUSUP INDUSTRIES · OSINT TOOLKIT</sub>
+
+</div>
