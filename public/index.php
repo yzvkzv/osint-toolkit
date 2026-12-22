@@ -67,6 +67,19 @@ foreach ($tools as [$id,$title,$desc]) {
  <div class="table-responsive"><table class="table table-dark table-hover align-middle penduduk-table mb-0"><thead><tr><th>Nama</th><th>NIK</th><th>Alamat</th></tr></thead><tbody id="pendudukRows"><tr><td colspan="3">Memuat data...</td></tr></tbody></table></div>
  <div class="d-flex justify-content-between align-items-center gap-2 mt-3"><button class="btn btn-outline-info btn-sm" id="pendudukPrev" type="button" disabled>← Sebelumnya</button><small id="pendudukPage" class="text-secondary">Halaman 1</small><button class="btn btn-outline-info btn-sm" id="pendudukNext" type="button" disabled>Berikutnya →</button></div>
 </section>
+<section class="panel command-panel mt-4 p-4 p-md-4" id="pendudukImport">
+ <div class="panel-heading"><div><span class="section-kicker">04 / ADMINISTRATION</span><h2 class="h5 mb-0">Import Database Penduduk</h2></div><span class="console-status"><i></i> ADMIN ONLY</span></div>
+ <p class="form-text mb-3">Impor CSV langsung ke Supabase. Masukkan Supabase secret/service_role key hanya saat impor; kunci diproses oleh server dan tidak disimpan.</p>
+ <form id="pendudukImportForm" enctype="multipart/form-data">
+  <label class="form-label" for="supabaseAdminKey">SUPABASE SECRET / SERVICE ROLE KEY</label>
+  <input class="form-control mb-3" id="supabaseAdminKey" name="admin_key" type="password" autocomplete="off" required placeholder="Tempel secret key Supabase di sini">
+  <label class="form-label" for="pendudukCsv">FILE CSV</label>
+  <input class="form-control mb-3" id="pendudukCsv" name="file" type="file" accept=".csv,text/csv" required>
+  <div class="form-text mb-3">Header wajib: nama, nik, alamat. Maksimum 5 MB dan 5.000 baris per impor.</div>
+  <button class="btn btn-info fw-semibold" type="submit" id="pendudukImportButton">IMPORT KE SUPABASE ↗</button>
+ </form>
+ <div id="pendudukImportStatus" class="console-message mt-3" aria-live="polite"></div>
+</section>
 <div class="system-footnote"><span>YUSUP INDUSTRIES // DIGITAL INTELLIGENCE</span><span>BUILT FOR RESPONSIBLE RESEARCH</span></div>
 <footer class="text-center small py-4"><strong>YUSUP INDUSTRIES</strong> <span>· OSINT TOOLKIT FREE EDITION</span><br><small>Gunakan secara legal dan bertanggung jawab.</small></footer>
 </main>
