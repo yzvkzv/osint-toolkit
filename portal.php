@@ -10,7 +10,7 @@ $founderPhoto = '/public/assets/founder-yusup.jpg';
 <meta name="description" content="YUSUP INDUSTRIES — Founded by Yusup Supyana. Building Ideas. Creating Digital Solutions.">
 <title>YUSUP INDUSTRIES — Founded by Yusup Supyana</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="/assets/portal.css?v=20261222-1" rel="stylesheet">
+<link href="/assets/portal.css?v=20261222-2" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-light sticky-top">
@@ -43,7 +43,7 @@ $founderPhoto = '/public/assets/founder-yusup.jpg';
  <div class="col-md-6 col-lg-4"><a class="unit-card unit-link" href="<?php echo htmlspecialchars($u[3]); ?>"><span><?php echo $u[0]; ?> / DIVISION</span><h3><?php echo htmlspecialchars($u[1]); ?></h3><p><?php echo htmlspecialchars($u[2]); ?></p><small><?php echo $u[0] === "01" ? "OPEN OSINT TOOLKIT ↗" : "OPEN WORKSPACE ↗"; ?></small></a></div>
  <?php endforeach; ?>
  </div>
-<div class="ecosystem-note"><strong>Catatan pengembangan</strong><p>OSINT Center merupakan produk yang sudah tersedia. Divisi lainnya ditampilkan sebagai arah pengembangan ekosistem, bukan diklaim sebagai layanan yang sudah aktif.</p></div>
+<div class="ecosystem-note"><strong>Catatan pengembangan</strong><p>Setiap divisi memiliki workspace dan kumpulan alat yang dapat dicoba. Sebagian alat berjalan lokal di browser; integrasi backend dan layanan AI generatif akan dikembangkan bertahap.</p></div>
 </div></div></section>
 <section class="content-section roadmap-section" id="roadmap"><div class="container"><div class="section-label">04 / DEVELOPMENT ROADMAP</div><h2>Built in <em>stages.</em></h2><p class="section-copy roadmap-intro">Ekosistem dikembangkan bertahap agar setiap produk dapat diuji, digunakan, dan ditingkatkan.</p><div class="roadmap-grid"><article><span>NOW</span><h3>Core platform</h3><p>Portal perusahaan dan OSINT Toolkit sebagai fondasi awal.</p></article><article><span>NEXT</span><h3>Data & technology</h3><p>Pengembangan alat bantu data publik, utilitas web, dan dokumentasi teknis.</p></article><article><span>FUTURE</span><h3>AI & digital services</h3><p>Eksperimen AI, layanan digital, serta pusat pengetahuan dan riset.</p></article></div></div></section>
 <section class="connect-section" id="connect"><div class="container"><div class="row align-items-center g-4"><div class="col-lg-7"><div class="section-label">04 / CONNECT</div><h2>Let's build<br><em>what's next.</em></h2><p>Terbuka untuk kolaborasi, pengembangan proyek, dan peluang kreatif.</p></div><div class="col-lg-5"><div class="contact-card"><span>PROFESSIONAL PROFILE</span><p class="contact-intro">Temukan profil dan karya, atau hubungi untuk membicarakan proyek dan kolaborasi.</p><a href="https://www.freelancer.com/u/yzvkzvtzv" target="_blank" rel="noopener">Freelancer profile ↗</a><a href="https://www.soundon.global/" target="_blank" rel="noopener">SoundOn ↗</a><a href="/public/">OSINT Toolkit ↗</a></div></div></div></div></section>
