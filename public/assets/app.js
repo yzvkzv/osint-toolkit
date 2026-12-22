@@ -59,26 +59,38 @@ document.getElementById('analyzeForm').addEventListener('submit',async e=>{
  finally{submit.disabled=false;submit.textContent='ANALISIS';}
 });
 
-/* Public database: Penduduk Desa Konoha */
+/* Public database: Penduduk Desa Konoha — Supabase REST */
 (()=>{
  const form=document.getElementById('pendudukSearch'); if(!form)return;
+ const cfg=window.PENDUDUK_SUPABASE||{};
  const query=document.getElementById('pendudukQuery'), body=document.getElementById('pendudukRows');
  const info=document.getElementById('pendudukInfo'), pageLabel=document.getElementById('pendudukPage');
  const prev=document.getElementById('pendudukPrev'), next=document.getElementById('pendudukNext');
  let page=1,pages=1,term='';
  const safe=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function load(){
-  info.textContent='Mengambil data...'; body.innerHTML='<tr><td colspan="3">Memuat...</td></tr>';
+  if(!cfg.url||!cfg.key){info.textContent='Konfigurasi Supabase belum tersedia.';return;}
+  info.textContent='Mengambil data dari Supabase...'; body.innerHTML='<tr><td colspan="3">Memuat...</td></tr>';
   try{
-   const url='/public/api/penduduk.php?q='+encodeURIComponent(term)+'&page='+page;
-   const res=await fetch(url,{headers:{Accept:'application/json'}}), data=await res.json();
-   if(!res.ok||!data.ok)throw new Error(data.error||'Database tidak dapat dibuka.');
-   pages=Math.max(1,data.pages||1);
-   info.textContent=Number(data.total).toLocaleString('id-ID')+' data ditemukan';
-   body.innerHTML=data.data.length?data.data.map(r=>'<tr><td>'+safe(r.nama)+'</td><td><code>'+safe(r.nik)+'</code></td><td>'+safe(r.alamat)+'</td></tr>').join(''):'<tr><td colspan="3">Tidak ada data yang cocok.</td></tr>';
+   const start=(page-1)*25,end=start+24;
+   const params=new URLSearchParams({select:'nama,nik,alamat',order:'nama.asc',limit:'25',offset:String(start)});
+   if(term)params.set('or','(nama.ilike.*'+term+'*,nik.ilike.*'+term+'*,alamat.ilike.*'+term+'*)');
+   const res=await fetch(cfg.url.replace(/\/$/,'')+'/rest/v1/penduduk_desa_konoha?'+params.toString(),{
+    headers:{apikey:cfg.key,Authorization:'Bearer '+cfg.key,Prefer:'count=exact',Range:start+'-'+end}
+   });
+   const data=await res.json();
+   if(!res.ok)throw new Error(data.message||data.details||'Supabase belum siap. Periksa tabel dan kebijakan akses publik.');
+   const range=res.headers.get('content-range')||'*/0',total=Number(range.split('/')[1]||0);
+   pages=Math.max(1,Math.ceil(total/25));
+   info.textContent=total.toLocaleString('id-ID')+' data ditemukan · Supabase';
+   body.innerHTML=data.length?data.map(r=>{
+    const digits=String(r.nik??'').replace(/\D/g,'');
+    const masked=digits? '*'.repeat(Math.max(0,digits.length-4))+digits.slice(-4):'Tidak tersedia';
+    return '<tr><td>'+safe(r.nama)+'</td><td><code>'+safe(masked)+'</code></td><td>Disamarkan untuk privasi</td></tr>';
+   }).join(''):'<tr><td colspan="3">Tidak ada data yang cocok.</td></tr>';
    pageLabel.textContent='Halaman '+page+' / '+pages;
    prev.disabled=page<=1; next.disabled=page>=pages;
-  }catch(e){info.textContent=e.message;body.innerHTML='<tr><td colspan="3">Database belum siap. Pastikan tabel sudah dibuat dan CSV sudah diimpor.</td></tr>';prev.disabled=true;next.disabled=true;}
+  }catch(e){info.textContent=e.message;body.innerHTML='<tr><td colspan="3">Data Supabase belum tersedia. Pastikan SQL setup sudah dijalankan dan data sudah diimpor.</td></tr>';prev.disabled=true;next.disabled=true;}
  }
  form.addEventListener('submit',e=>{e.preventDefault();term=query.value.trim();page=1;load();});
  prev.addEventListener('click',()=>{if(page>1){page--;load();}});
