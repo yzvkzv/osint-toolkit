@@ -54,6 +54,7 @@ document.getElementById('analyzeForm').addEventListener('submit',async e=>{
   const data=await response.json(); if(!response.ok||!data.ok)throw new Error(data.error||'Pemeriksaan gagal.');
   status.textContent='Selesai · '+labels[data.module];
   result.innerHTML=renderResult(data.module,data.result); result.classList.remove('d-none');
+  if(window.saveOsintHistory)window.saveOsintHistory(data.module,input.value.trim(),data.result);
  }catch(err){status.textContent='Gagal: '+err.message;}
  finally{submit.disabled=false;submit.textContent='ANALISIS';}
 });
