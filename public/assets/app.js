@@ -97,3 +97,27 @@ document.getElementById('analyzeForm').addEventListener('submit',async e=>{
  next.addEventListener('click',()=>{if(page<pages){page++;load();}});
  load();
 })();
+
+/* Admin CSV import — service-role key is sent only to the PHP endpoint. */
+(()=>{
+ const form=document.getElementById('pendudukImportForm'); if(!form)return;
+ const status=document.getElementById('pendudukImportStatus');
+ const button=document.getElementById('pendudukImportButton');
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const file=document.getElementById('pendudukCsv').files[0];
+  if(!file){status.textContent='Pilih file CSV terlebih dahulu.';return;}
+  if(file.size>5*1024*1024){status.textContent='Ukuran file melebihi 5 MB.';return;}
+  button.disabled=true;button.textContent='MENGIMPOR...';status.textContent='Memvalidasi file dan mengirim data ke Supabase...';
+  try{
+   const response=await fetch('/public/api/import-penduduk.php',{method:'POST',body:new FormData(form)});
+   const data=await response.json();
+   if(!response.ok||!data.ok)throw new Error(data.error||'Impor gagal.');
+   status.textContent='Berhasil: '+data.inserted.toLocaleString('id-ID')+' baris masuk ke Supabase.';
+   form.reset();
+   const searchForm=document.getElementById('pendudukSearch');
+   if(searchForm)searchForm.dispatchEvent(new Event('submit',{cancelable:true}));
+  }catch(err){status.textContent='Gagal: '+err.message;}
+  finally{button.disabled=false;button.textContent='IMPORT KE SUPABASE ↗';}
+ });
+})();
